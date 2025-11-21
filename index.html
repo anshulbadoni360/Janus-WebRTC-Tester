@@ -109,6 +109,7 @@
             border-right: 1px solid #30363d;
             padding: 16px;
             overflow-y: auto;
+            overflow-x: hidden;
         }
 
         /* Center - Videos */
@@ -116,6 +117,7 @@
             background: #0d1117;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
 
         /* Right - Logs */
@@ -124,6 +126,7 @@
             border-left: 1px solid #30363d;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
 
         /* Section Headers */
@@ -138,6 +141,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-shrink: 0;
         }
 
         /* Form Groups */
@@ -246,6 +250,7 @@
             gap: 12px;
             padding: 16px;
             overflow-y: auto;
+            overflow-x: hidden;
         }
 
         .video-card {
@@ -300,23 +305,36 @@
         .log-container {
             flex: 1;
             overflow-y: auto;
+            overflow-x: hidden;
             padding: 12px;
             font-family: 'Consolas', 'Monaco', monospace;
             font-size: 11px;
             line-height: 1.5;
         }
 
-        .log-container::-webkit-scrollbar {
+        .log-container::-webkit-scrollbar,
+        .sidebar::-webkit-scrollbar,
+        .video-grid::-webkit-scrollbar {
             width: 10px;
         }
 
-        .log-container::-webkit-scrollbar-track {
+        .log-container::-webkit-scrollbar-track,
+        .sidebar::-webkit-scrollbar-track,
+        .video-grid::-webkit-scrollbar-track {
             background: #0d1117;
         }
 
-        .log-container::-webkit-scrollbar-thumb {
+        .log-container::-webkit-scrollbar-thumb,
+        .sidebar::-webkit-scrollbar-thumb,
+        .video-grid::-webkit-scrollbar-thumb {
             background: #30363d;
             border-radius: 5px;
+        }
+
+        .log-container::-webkit-scrollbar-thumb:hover,
+        .sidebar::-webkit-scrollbar-thumb:hover,
+        .video-grid::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
         }
 
         .log-entry {
@@ -324,6 +342,7 @@
             margin-bottom: 2px;
             border-radius: 4px;
             border-left: 2px solid transparent;
+            word-wrap: break-word;
         }
 
         .log-time {
@@ -385,23 +404,6 @@
             grid-template-columns: 1fr 1fr;
             gap: 8px;
             margin-bottom: 14px;
-        }
-
-        /* Scrollbars */
-        .sidebar::-webkit-scrollbar,
-        .video-grid::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .sidebar::-webkit-scrollbar-track,
-        .video-grid::-webkit-scrollbar-track {
-            background: #0d1117;
-        }
-
-        .sidebar::-webkit-scrollbar-thumb,
-        .video-grid::-webkit-scrollbar-thumb {
-            background: #30363d;
-            border-radius: 4px;
         }
 
         /* Responsive */
